@@ -1,0 +1,12 @@
+<article class="news-item">
+  <h2>{{ item.title }}</h2>
+  <div class="meta">Published: {{ item.published_at|date:"Y-m-d H:i" }}</div>
+  <div class="body">{{ item.body|linebreaks }}</div>
+  {% if item.images.all %}
+  <div class="gallery">
+    {% for img in item.images.all %}
+      <a href="{{ img.image.url }}" target="_blank"><img src="{{ img.image.url }}" alt="image for {{ item.title }}"></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</article>

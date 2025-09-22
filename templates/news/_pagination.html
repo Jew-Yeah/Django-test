@@ -1,0 +1,26 @@
+{% if page_obj.paginator.num_pages > 1 %}
+<nav class="pagination">
+  <div class="per-page">
+    <form method="get">
+      <label for="per_page">Per page:</label>
+      <select name="per_page" id="per_page" onchange="this.form.submit()">
+        {% for size in allowed_page_sizes %}
+          <option value="{{ size }}" {% if size == per_page %}selected{% endif %}>{{ size }}</option>
+        {% endfor %}
+      </select>
+      {% if page_obj.number > 1 %}
+        <input type="hidden" name="page" value="{{ page_obj.number }}">
+      {% endif %}
+    </form>
+  </div>
+  <div class="pager">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}&per_page={{ per_page }}">&laquo; Prev</a>
+    {% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}&per_page={{ per_page }}">Next &raquo;</a>
+    {% endif %}
+  </div>
+</nav>
+{% endif %}

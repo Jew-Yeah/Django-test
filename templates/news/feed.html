@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="add-form card">
+  <h2>Add News</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="grid">
+      <div class="field">{{ form.title.label_tag }}{{ form.title }}</div>
+      <div class="field">{{ form.published_at.label_tag }}{{ form.published_at }}</div>
+      <div class="field full">{{ form.body.label_tag }}{{ form.body }}</div>
+    </div>
+    <fieldset class="images">
+      <legend>Images (optional)</legend>
+      {{ formset.management_form }}
+      <div class="images-grid">
+        {% for f in formset.forms %}
+          <div class="image-field">
+            {{ f.image.label_tag }}{{ f.image }}
+            {% if f.instance.pk %}{{ f.DELETE }} Delete{% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <button type="submit">Create</button>
+  </form>
+</section>
+
+<section class="feed">
+  {% for item in page_obj.object_list %}
+    {% include 'news/_news_item.html' with item=item %}
+  {% empty %}
+    <p>No news yet. Be the first to post!</p>
+  {% endfor %}
+</section>
+
+{% include 'news/_pagination.html' %}
+{% endblock %}
